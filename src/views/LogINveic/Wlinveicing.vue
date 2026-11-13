@@ -444,6 +444,7 @@ export default {
                     (item.factory_name && item.factory_name.toLowerCase().includes(this.bullay)) ||
                     (item.simplename && item.simplename.toLowerCase().includes(this.bullay))
                 );
+                console.log(this.dataList,'this.dataList')
                 this.currentData = {
                     ...this.dataList
                 };

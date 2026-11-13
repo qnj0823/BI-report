@@ -522,7 +522,14 @@ export default {
             const [year, month, day] = this.dataForm.p_vouchdateend.split('-').map(Number);
             this.labelText = `${this.areas}区域到货明细表--截止${year}年${month}月${day}日`; // 如果没有选择日期，显示默认文本
             api.wlarrivedsichuanApi(this.sichuanForm).then(res => {
-                this.dataList = res
+                // this.dataList = res
+                this.dataList = res.map(item => {
+                    if (item.wlSiteName == 'LOOK新都店') {
+                        return { ...item, linename: '0610成都合资' };
+                    }
+                    return item;
+                });
+
                 console.log(this.dataList, '四川')
                 this.dataList = this.mergeBoxFields(this.dataList)
                 this.dataList = this.dataList.map(item => ({
@@ -585,6 +592,7 @@ export default {
                 api.wlarrivedbuildApi(this.sichuanTwoForm).then(res => {
                     console.log(res, '二次物流')
                     this.sichuanList = res
+
                     this.sichuanList = this.mergeBoxFields(this.sichuanList)
                     this.sichuanList = this.sichuanList.map(item => ({
                         ...item, // 展开原对象的所有属性
@@ -605,17 +613,7 @@ export default {
                         // 返回新对象（保留原字段 + 新增 sum）
                         return { ...item, sum };
                     });
-                    // //计算总计
-                    // this.calculateTotals(this.sichuanList, {
-                    //     excludeFields: ['vcol6_name', 'vcol6_code', 'vcol2_name', 'vcol2', 'vnote'],
-                    //     totalFields: {
-                    //         vcol2_name: "总计",
-                    //         wlSiteCode: "TOTAL",
-                    //         wlSiteName: "总计",
-                    //         days: 0
-                    //     },
-                    //     addToOriginal: true
-                    // })
+
                     this.dataList.push(...this.sichuanList)
                     this.dataList = this.handleDataListCalc(this.dataList)
                     console.log(this.dataList, 125635)
