@@ -5,7 +5,6 @@
                 <el-date-picker v-model="dataForm.p_vouchdateend" value-format="yyyy-MM-dd" type="date"
                     placeholder="截至日期" clearable style="width: 100%"></el-date-picker>
             </el-form-item>
-
             <el-form-item>
                 <el-input v-model="bullay" placeholder="模糊搜索" clearable @keyup.enter.native="searchEnterFun()"
                     ref="searchInput"></el-input>
@@ -15,8 +14,6 @@
                     @click="getDataList()">查询</el-button>
                 <el-button size="mini" class="filter-item" type="primary"
                     @click="getDataList('湖南', '湖南雨帆噜渴乳业股份有限公司')">湖南</el-button>
-                <!-- <el-button size="mini" class="filter-item" type="primary"
-                    @click="getDataList('江西', '雨帆食品集团股份有限公司')">江西</el-button> -->
                 <el-button size="mini" class="filter-item" type="primary" @click="getGuangxi">广西</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="getsichuan">四川</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="getchingqin">重庆</el-button>
@@ -37,6 +34,7 @@
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateFJ">计算(福建)</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateGX">计算(广西)</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateJS">计算(江苏)</el-button>
+                <el-button size="mini" class="filter-item" type="primary" @click="calculateSD">计算(山东)</el-button>
                 <!-- <el-button size="mini" class="filter-item" type="primary" @click="calculateAH">计算(安徽)</el-button> -->
             </el-form-item>
         </el-form>
@@ -68,6 +66,8 @@
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100053" label="450鲜酪乳" />
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100051" label="180健爽" />
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100054" label="455健爽" />
+            <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100053" label="450佐餐奶" />
+            <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100052" label="200佐餐奶" />
             <el-table-column v-if="!['四川', '重庆', '云南', '贵州'].includes(areas)" :show-overflow-tooltip="true"
                 align="center" prop="box1520100020" label="小原味戴永红" />
             <el-table-column v-if="!['四川', '重庆', '云南', '贵州'].includes(areas)" :show-overflow-tooltip="true"
@@ -4049,6 +4049,14 @@ export default {
             this.anhuiCalForm.p_vouchdateend = this.dataForm.p_vouchdateend
             this.dataListLoading = true
             api.getrunArrivedAHApi(this.anhuiCalForm).then(res => {
+                this.dataListLoading = false
+            })
+        },
+        calculateSD() {
+            this.shandongForm.p_vouchdatecur = this.dataForm.p_vouchdateend
+            this.shandongForm.p_vouchdateend = this.dataForm.p_vouchdateend
+            this.dataListLoading = true
+            api.getrunArrivedSDApi(this.shandongForm).then(res => {
                 this.dataListLoading = false
             })
         },

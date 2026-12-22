@@ -27,6 +27,13 @@
             <el-table-column :show-overflow-tooltip="true" prop="days" align="center" label="T加几" />
             <el-table-column :show-overflow-tooltip="true" prop="deliverydate" align="center" label="到货日期" />
             <el-table-column :show-overflow-tooltip="true" prop="createdate" align="center" label="创建日期" />
+            <el-table-column header-align="center" align="center" width="150" label="操作">
+                <template slot-scope="scope">
+                    <!-- <el-button type="text" size="small"
+                        @click="addOrUpdateHandle(scope.row.id, scope.row)">修改</el-button> -->
+                    <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
+                </template>
+            </el-table-column>
         </el-table>
         <el-pagination style="width: 90%; margin: 0 auto; " @size-change="sizeChangeHandle" ref="pagination"
             @current-change="handleCurrentChange" :current-page="currentPage" :page-sizes="[20, 40, 60, 80, 100, 1000]"
@@ -73,7 +80,9 @@ export default {
                 this.dataList = this.dataList.sort((a, b) => {
                     return new Date(b.vouchdate) - new Date(a.vouchdate);
                 });
+                this.dataList = this.dataList.filter(item => item.areaName == '四川');
                 this.dataList = this.dataList.filter(item =>
+                    (item.areaName == '四川') ||
                     (item.areaName && item.areaName.includes(this.bullay)) ||
                     (item.productCode && item.productCode.includes(this.bullay)) ||
                     (item.factoryProductCode && item.factoryProductCode.includes(this.bullay)) ||
@@ -95,6 +104,27 @@ export default {
             this.$nextTick(() => {
                 this.$refs.addOrUpdate.init()
             })
+        },
+        //删除
+        deleteHandle(id) {
+            var ids = id ? [id] : this.dataListSelections.map(item => {
+                return item.id
+            })
+            this.$confirm(`您确定对[ids=${ids.join(',')}]进行[${id ? '删除' : '批量删除'}]操作?`, '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }).then(() => {
+                console.log('删除', ids);
+                api.NormalListdelAPI(ids).then(res => {
+                    // TODO 处理删除
+                    this.$emit('refreshDataList')
+                    this.$emit('close')
+                    this.$message.success('删除成功')
+                    this.getDataList()
+                })
+            })
+
         },
         // 获取今年的日期数据
         calculateCurrentYearDates() {

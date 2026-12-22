@@ -29,6 +29,8 @@
                 <el-button type="primary" @click="getDataList('福建')">福建</el-button>
                 <el-button type="primary" @click="getDataList('江苏')">江苏</el-button>
                 <el-button type="primary" @click="getDataList('浙江')">浙江</el-button>
+                <el-button type="primary" @click="getDataList('北京')">北京</el-button>
+                <el-button type="primary" @click="getDataList('天津')">天津</el-button>
                 <!-- <el-button type="primary" @click="getDataList('陕西')">陕西</el-button> -->
                 <!-- <el-button type="primary" @click="getDataList('浙江')">浙江</el-button>
                 <el-button type="primary" @click="getDataList('浙江')">福建</el-button> -->

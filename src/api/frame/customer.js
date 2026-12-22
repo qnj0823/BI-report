@@ -1433,7 +1433,14 @@ export function getrunArrivedJSApi(params) {
     method: 'get'
   })
 }
-
+//返回全部(物流表(根据订单日期重新计算[山东]))
+export function getrunArrivedSDApi(params) {
+  return request({
+    url: 'api/wlWlsiteOrFactoryproductOrderDeliveryCycle/get_runOrderArrived_shandong',
+    params,
+    method: 'get'
+  })
+}
 
 //返回全部(物流及开单表(广东)--导出EXCEL)
 export function wlnewguangdongApi(params) {
@@ -1882,6 +1889,24 @@ export function NormalListaddAPI(data) {
     url: 'api/wlWlsiteOrFactoryproductOrderDeliveryCycleNormal',
     method: 'post',
     data
+  })
+}
+
+//修改物流--物流站点与光明产品订单到货周期常温(批量)
+export function NormalListputAPI(data) {
+  return request({
+    url: 'api/wlWlsiteOrFactoryproductOrderDeliveryCycleNormal',
+    data,
+    method: 'put'
+  })
+}
+
+//删除物流--物流站点与光明产品订单到货周期常温(批量)
+export function NormalListdelAPI(ids) {
+  return request({
+    url: 'api/wlWlsiteOrFactoryproductOrderDeliveryCycleNormal',
+    method: 'delete',
+    data: ids
   })
 }
 

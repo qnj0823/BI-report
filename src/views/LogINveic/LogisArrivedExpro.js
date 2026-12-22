@@ -18,12 +18,12 @@ export function exportExcel(tableList, date, fileName, tableList1, area) {
 
   let tableData = [
     [`${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`,
-    `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`
+    `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`, `${labelText}`
     ]
   ]
   const tableTitle = ['线路', '区域', '大LOOK', '小LOOK', '健能', 'LOOK优选', '大白桃', '小白桃',
     '大清新健爽（橙）', '小清新健爽（橙）', '大0糖0脂', '小0糖0脂', '小原味戴永红',
-    '小原味绿叶水果', '新鲜牧场', '180噜渴(白)', '180噜渴(红)', '合计','备注']
+    '小原味绿叶水果', '新鲜牧场', '180噜渴(白)', '180噜渴(红)','450佐餐奶','200佐餐奶', '合计','备注']
 
   tableData.push(tableTitle)
   tableList.forEach(item => {
@@ -45,6 +45,8 @@ export function exportExcel(tableList, date, fileName, tableList1, area) {
       item.box1520110069 || '',
       item.box1520100025 || '',
       item.box1520100026 || '',
+      item.box1520100053 || '',
+      item.box1520100052 || '',
       item.sum || '',
       item.vnote || ''
     ])
