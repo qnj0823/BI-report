@@ -68,45 +68,49 @@ export default {
                 days: '8',
                 createdate: ''
 
-            }, {
+            }, 
+            {
                 areaName: '四川',
                 deliverydate: '',//到货周期
                 vouchdate: '',//下单日期
-                factoryProductCode: '10500064',
-                factoryProductName: '950g噜渴原味酸奶饮品(宴席版)',
-                productCode: '1520100048',
+                factoryProductCode: '10500133',
+                factoryProductName: '光明噜渴280g原味酸奶饮品(常温)-1*12纸箱',
+                productCode: '1520100063',
                 piece: '',
                 wlSiteName: 'LOOK雨帆自提',
                 wlSiteCode: '12117991',
                 days: '8',
                 createdate: ''
 
-            }, {
-                areaName: '四川',
-                deliverydate: '',//到货周期
-                vouchdate: '',//下单日期
-                factoryProductCode: '10500065',
-                factoryProductName: '300ml噜渴原味酸奶饮品(常温-宴席版)',
-                productCode: '1520100027',
-                piece: '',
-                wlSiteName: 'LOOK雨帆自提',
-                wlSiteCode: '12117991',
-                days: '8',
-                createdate: ''
+            },
+            // , {
+            //     areaName: '四川',
+            //     deliverydate: '',//到货周期
+            //     vouchdate: '',//下单日期
+            //     factoryProductCode: '10500065',
+            //     factoryProductName: '300ml噜渴原味酸奶饮品(常温-宴席版)',
+            //     productCode: '1520100027',
+            //     piece: '',
+            //     wlSiteName: 'LOOK雨帆自提',
+            //     wlSiteCode: '12117991',
+            //     days: '8',
+            //     createdate: ''
 
-            }, {
-                areaName: '四川',
-                deliverydate: '',//到货周期
-                vouchdate: '',//下单日期
-                factoryProductCode: '10500066',
-                factoryProductName: '300ml噜渴原味酸奶饮品(常温-经典版)',
-                productCode: '1520100028',
-                piece: '',
-                wlSiteName: 'LOOK雨帆自提',
-                wlSiteCode: '12117991',
-                days: '8',
-                createdate: ''
-            }, {
+            // }, 
+            // {
+            //     areaName: '四川',
+            //     deliverydate: '',//到货周期
+            //     vouchdate: '',//下单日期
+            //     factoryProductCode: '10500066',
+            //     factoryProductName: '300ml噜渴原味酸奶饮品(常温-经典版)',
+            //     productCode: '1520100028',
+            //     piece: '',
+            //     wlSiteName: 'LOOK雨帆自提',
+            //     wlSiteCode: '12117991',
+            //     days: '8',
+            //     createdate: ''
+            // },
+             {
                 areaName: '四川',
                 deliverydate: '',//到货周期
                 vouchdate: '',//下单日期
@@ -122,27 +126,29 @@ export default {
                 areaName: '四川',
                 deliverydate: '',//到货周期
                 vouchdate: '',//下单日期
-                factoryProductCode: '10500082',
-                factoryProductName: '光明噜渴原味酸奶饮品(常温)300ml-1*12纸箱(藏文版)',
-                productCode: '1520100062',
+                factoryProductCode: '10500128',
+                factoryProductName: '光明噜渴原味酸奶饮品(常温-藏文版)300g-1*12纸箱(成都)',
+                productCode: '1520100080',
                 piece: '',
                 wlSiteName: 'LOOK雨帆自提',
                 wlSiteCode: '12117991',
                 days: '8',
                 createdate: ''
-            }, {
-                areaName: '四川',
-                deliverydate: '',//到货周期
-                vouchdate: '',//下单日期
-                factoryProductCode: '10500095',
-                factoryProductName: '光明噜渴原味酸奶饮品(常温-宴席版)300g-1*12纸箱(成都)',
-                productCode: '1520100064',
-                piece: '',
-                wlSiteName: 'LOOK雨帆自提',
-                wlSiteCode: '12117991',
-                days: '8',
-                createdate: ''
-            }, {
+            }, 
+            // {
+            //     areaName: '四川',
+            //     deliverydate: '',//到货周期
+            //     vouchdate: '',//下单日期
+            //     factoryProductCode: '10500095',
+            //     factoryProductName: '光明噜渴原味酸奶饮品(常温-宴席版)300g-1*12纸箱(成都)',
+            //     productCode: '1520100064',
+            //     piece: '',
+            //     wlSiteName: 'LOOK雨帆自提',
+            //     wlSiteCode: '12117991',
+            //     days: '8',
+            //     createdate: ''
+            // }
+             {
                 areaName: '四川',
                 deliverydate: '',//到货周期
                 vouchdate: '',//下单日期

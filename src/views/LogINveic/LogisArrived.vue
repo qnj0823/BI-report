@@ -5,7 +5,6 @@
                 <el-date-picker v-model="dataForm.p_vouchdateend" value-format="yyyy-MM-dd" type="date"
                     placeholder="截至日期" clearable style="width: 100%"></el-date-picker>
             </el-form-item>
-
             <el-form-item>
                 <el-input v-model="bullay" placeholder="模糊搜索" clearable @keyup.enter.native="searchEnterFun()"
                     ref="searchInput"></el-input>
@@ -15,8 +14,6 @@
                     @click="getDataList()">查询</el-button>
                 <el-button size="mini" class="filter-item" type="primary"
                     @click="getDataList('湖南', '湖南雨帆噜渴乳业股份有限公司')">湖南</el-button>
-                <!-- <el-button size="mini" class="filter-item" type="primary"
-                    @click="getDataList('江西', '雨帆食品集团股份有限公司')">江西</el-button> -->
                 <el-button size="mini" class="filter-item" type="primary" @click="getGuangxi">广西</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="getsichuan">四川</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="getchingqin">重庆</el-button>
@@ -37,6 +34,7 @@
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateFJ">计算(福建)</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateGX">计算(广西)</el-button>
                 <el-button size="mini" class="filter-item" type="primary" @click="calculateJS">计算(江苏)</el-button>
+                <el-button size="mini" class="filter-item" type="primary" @click="calculateSD">计算(山东)</el-button>
                 <!-- <el-button size="mini" class="filter-item" type="primary" @click="calculateAH">计算(安徽)</el-button> -->
             </el-form-item>
         </el-form>
@@ -68,6 +66,8 @@
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100053" label="450鲜酪乳" />
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100051" label="180健爽" />
             <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100054" label="455健爽" />
+            <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100053" label="450佐餐奶" />
+            <el-table-column :show-overflow-tooltip="true" align="center" prop="box1520100052" label="200佐餐奶" />
             <el-table-column v-if="!['四川', '重庆', '云南', '贵州'].includes(areas)" :show-overflow-tooltip="true"
                 align="center" prop="box1520100020" label="小原味戴永红" />
             <el-table-column v-if="!['四川', '重庆', '云南', '贵州'].includes(areas)" :show-overflow-tooltip="true"
@@ -491,6 +491,16 @@ export default {
                 }
             ],
             zjfinalResult: [],
+            scDatalistSpec: [
+                {
+                    oldsite: '藏拉萨叁幺捌',
+                    newsite: 'LOOK泸州'
+                },
+                {
+                    oldsite: '川达州城口朵朵',
+                    newsite: 'LOOK达州万源'
+                }
+            ]
         };
     },
     mounted() {
@@ -512,7 +522,14 @@ export default {
             const [year, month, day] = this.dataForm.p_vouchdateend.split('-').map(Number);
             this.labelText = `${this.areas}区域到货明细表--截止${year}年${month}月${day}日`; // 如果没有选择日期，显示默认文本
             api.wlarrivedsichuanApi(this.sichuanForm).then(res => {
-                this.dataList = res
+                // this.dataList = res
+                this.dataList = res.map(item => {
+                    if (item.wlSiteName == 'LOOK新都店') {
+                        return { ...item, linename: '0610成都合资' };
+                    }
+                    return item;
+                });
+
                 console.log(this.dataList, '四川')
                 this.dataList = this.mergeBoxFields(this.dataList)
                 this.dataList = this.dataList.map(item => ({
@@ -524,14 +541,14 @@ export default {
                 this.dataList = this.mergeDataList(this.dataList);
                 // 1. 先取出 lswlzd 中 wlarea 为广西的所有站点编码
                 const guangxiCodes = this.lswlzd
-                        .filter(item => item.wlarea == '四川')
-                        .map(item => item.wlsitecode);
+                    .filter(item => item.wlarea == '四川')
+                    .map(item => item.wlsitecode);
 
-                    // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
-                    this.dataList = this.dataList.filter(item => {
-                        return !guangxiCodes.includes(item.wlSiteCode);
-                    });
-                    console.log(this.dataList, '四川')
+                // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
+                this.dataList = this.dataList.filter(item => {
+                    return !guangxiCodes.includes(item.wlSiteCode);
+                });
+                console.log(this.dataList, '四川')
                 //计算小计
                 this.dataList = this.dataList.map(item => {
                     let sum = 0;
@@ -575,6 +592,7 @@ export default {
                 api.wlarrivedbuildApi(this.sichuanTwoForm).then(res => {
                     console.log(res, '二次物流')
                     this.sichuanList = res
+
                     this.sichuanList = this.mergeBoxFields(this.sichuanList)
                     this.sichuanList = this.sichuanList.map(item => ({
                         ...item, // 展开原对象的所有属性
@@ -595,23 +613,78 @@ export default {
                         // 返回新对象（保留原字段 + 新增 sum）
                         return { ...item, sum };
                     });
-                    //计算总计
-                    this.calculateTotals(this.sichuanList, {
-                        excludeFields: ['vcol6_name', 'vcol6_code', 'vcol2_name', 'vcol2', 'vnote'],
-                        totalFields: {
-                            vcol2_name: "总计",
-                            wlSiteCode: "TOTAL",
-                            wlSiteName: "总计",
-                            days: 0
-                        },
-                        addToOriginal: true
-                    })
-                    console.log()
+
+                    this.dataList.push(...this.sichuanList)
+                    this.dataList = this.handleDataListCalc(this.dataList)
+                    console.log(this.dataList, 125635)
+
+
                     this.dataListLoading = false
                     this.showExportButton = true
                 })
 
             })
+        },
+        handleDataListCalc(list) {
+            // 分组排序权重：同一组上下相邻
+            const groupOrder = {
+                'LOOK宜宾': 0,
+                '藏拉萨叁幺捌': 1,
+                'LOOK达州万源': 2,
+                '川达州城口朵朵': 3,
+            }
+            // 不参与相减的字段
+            const excludedFields = [
+                'areaName',
+                'days',
+                'linename',
+                'vnote',
+                'wlSiteCode',
+                'wlSiteName',
+            ]
+            // 差值配对
+            const calcPairs = [
+                { main: 'LOOK宜宾', sub: '藏拉萨叁幺捌' },
+                { main: 'LOOK达州万源', sub: '川达州城口朵朵' }
+            ]
+
+            // 克隆数组，防止修改原传入引用
+            const newList = JSON.parse(JSON.stringify(list))
+
+            // 排序，Vue2不支持?? 改用判断
+            newList.sort(function (a, b) {
+                let ga = groupOrder[a.wlSiteName];
+                if (ga === undefined) {
+                    ga = 99;
+                }
+                let gb = groupOrder[b.wlSiteName];
+                if (gb === undefined) {
+                    gb = 99;
+                }
+                return ga - gb;
+            })
+
+            // 循环处理每一组差值
+            calcPairs.forEach(function (pair) {
+                const mainItem = newList.find(function (item) {
+                    return item.wlSiteName === pair.main
+                })
+                const subItem = newList.find(function (item) {
+                    return item.wlSiteName === pair.sub
+                })
+                if (!mainItem || !subItem) return
+
+                Object.keys(mainItem).forEach(function (key) {
+                    if (excludedFields.indexOf(key) > -1) return
+                    const valMain = Number(mainItem[key])
+                    const valSub = Number(subItem[key])
+                    if (!isNaN(valMain) && !isNaN(valSub)) {
+                        mainItem[key] = valMain - valSub
+                    }
+                })
+            })
+
+            return newList
         },
         groupAndSumWithTotal(arr) {
             const result = [];
@@ -784,14 +857,14 @@ export default {
                 this.dataList = this.mergeDataList(this.dataList);
                 // 1. 先取出 lswlzd 中 wlarea 为广西的所有站点编码
                 const guangxiCodes = this.lswlzd
-                        .filter(item => item.wlarea == '重庆')
-                        .map(item => item.wlsitecode);
+                    .filter(item => item.wlarea == '重庆')
+                    .map(item => item.wlsitecode);
 
-                    // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
-                    this.dataList = this.dataList.filter(item => {
-                        return !guangxiCodes.includes(item.wlSiteCode);
-                    });
-                    console.log(this.dataList, '重庆')
+                // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
+                this.dataList = this.dataList.filter(item => {
+                    return !guangxiCodes.includes(item.wlSiteCode);
+                });
+                console.log(this.dataList, '重庆')
                 //计算小计
                 this.dataList = this.dataList.map(item => {
                     let sum = 0;
@@ -840,14 +913,14 @@ export default {
                 this.dataList = this.mergeDataList(this.dataList);
                 // 1. 先取出 lswlzd 中 wlarea 为广西的所有站点编码
                 const guangxiCodes = this.lswlzd
-                        .filter(item => item.wlarea == '云南')
-                        .map(item => item.wlsitecode);
+                    .filter(item => item.wlarea == '云南')
+                    .map(item => item.wlsitecode);
 
-                    // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
-                    this.dataList = this.dataList.filter(item => {
-                        return !guangxiCodes.includes(item.wlSiteCode);
-                    });
-                    console.log(this.dataList, '云南')
+                // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
+                this.dataList = this.dataList.filter(item => {
+                    return !guangxiCodes.includes(item.wlSiteCode);
+                });
+                console.log(this.dataList, '云南')
                 //计算小计
                 this.dataList = this.dataList.map(item => {
                     let sum = 0;
@@ -896,14 +969,14 @@ export default {
                 this.dataList = this.mergeDataList(this.dataList);
                 // 1. 先取出 lswlzd 中 wlarea 为广西的所有站点编码
                 const guangxiCodes = this.lswlzd
-                        .filter(item => item.wlarea == '贵州')
-                        .map(item => item.wlsitecode);
+                    .filter(item => item.wlarea == '贵州')
+                    .map(item => item.wlsitecode);
 
-                    // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
-                    this.dataList = this.dataList.filter(item => {
-                        return !guangxiCodes.includes(item.wlSiteCode);
-                    });
-                    console.log(this.dataList, '贵州')
+                // 2. 从 this.dataList 中剔除 wlSiteCode 在 guangxiCodes 中的项
+                this.dataList = this.dataList.filter(item => {
+                    return !guangxiCodes.includes(item.wlSiteCode);
+                });
+                console.log(this.dataList, '贵州')
                 //计算小计
                 this.dataList = this.dataList.map(item => {
                     let sum = 0;
@@ -3976,6 +4049,14 @@ export default {
             this.anhuiCalForm.p_vouchdateend = this.dataForm.p_vouchdateend
             this.dataListLoading = true
             api.getrunArrivedAHApi(this.anhuiCalForm).then(res => {
+                this.dataListLoading = false
+            })
+        },
+        calculateSD() {
+            this.shandongForm.p_vouchdatecur = this.dataForm.p_vouchdateend
+            this.shandongForm.p_vouchdateend = this.dataForm.p_vouchdateend
+            this.dataListLoading = true
+            api.getrunArrivedSDApi(this.shandongForm).then(res => {
                 this.dataListLoading = false
             })
         },
